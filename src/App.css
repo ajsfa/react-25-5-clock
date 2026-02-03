@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+/* ============================================================
+   MR. FRONT END: DYNAMIC THEME SYSTEM (Combo)
+   ============================================================ */
+:root {
+  /* ------------------------------------------------
+     DEFAULT THEME: SUNSET PASTEL (Warm/Light)
+     ------------------------------------------------ */
+  --color-bg:         #F3F3F3; /* Frost */
+  --color-card:       #f7f7f7; /* Light Gray */
+  --color-text:       #EBB058; /* Gold */
+  --color-border:     #FA9090; /* Salmon */
+  --color-hover:      #FFCC9D; /* Peach */
+  --color-sky:        #89CFF0; /* Sky Blue (Focus) */
+  
+  /* Text Shadows for Light Mode (Readability) */
+  --shadow-text:      1px 1px 0px rgba(0,0,0,0.1);
+  --shadow-numbers:   1px 1px 2px rgba(255, 255, 255, 0.8), -1px -1px 2px rgba(0,0,0,0.1);
+  
+  --font-mono:        'Share Tech Mono', monospace;
+  --transition-speed: 0.3s;    /* Smooth Color Swapping */
+}
+
+/* ------------------------------------------------
+   THEME OVERRIDE: DARK SLATE (Cool/Industrial)
+   Triggered by data-theme="dark" on the body
+   ------------------------------------------------ */
+[data-theme="dark"] {
+  --color-bg:         #465362; /* Deep Slate */
+  --color-card:       transparent; /* Hollow Look */
+  --color-text:       #F3F3F3; /* Frost White */
+  --color-border:     #F3F3F3; /* Frost Lines */
+  --color-hover:      #EBB058; /* Gold becomes the hover */
+  --color-sky:        #EBB058; /* Gold Focus Ring */
+  
+  /* Remove complex shadows in dark mode for cleanliness */
+  --shadow-text:      none;
+  --shadow-numbers:   none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg); 
+  color: var(--color-text);          
+  font-family: var(--font-mono);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  /* Smooth transition for theme switching */
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative; /* For positioning the toggle button */
+}
+
+.wrapper {
+  text-align: center;
+}
+
+/* ------------------------------------------------
+   THEME TOGGLE BUTTON (Top Right)
+   ------------------------------------------------ */
+.theme-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1rem;
+  padding: 8px 15px;
+  border: 2px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: 20px;
+  background: var(--color-card);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
+
+.theme-toggle:hover {
+  opacity: 1;
+  background-color: var(--color-border);
+  color: var(--color-bg);
+}
+
+/* ------------------------------------------------
+   MAIN UI ELEMENTS
+   ------------------------------------------------ */
+.title {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: var(--shadow-text);
+  color: var(--color-text);
+  transition: color var(--transition-speed);
+}
+
+/* Control Panel Grid */
+.length-control-panel {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 30px;
+}
+
+.length-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#break-label, #session-label {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  font-weight: bold;
+  text-shadow: var(--shadow-text);
+  transition: color var(--transition-speed);
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.5rem;
+}
+
+/* ARROW BUTTONS (+ / -) */
+button {
+  background: none;
+  border: none;
+  color: var(--color-text); 
+  font-size: 2rem;
+  cursor: pointer;
+  transition: all 0.2s ease, color var(--transition-speed);
+  text-shadow: var(--shadow-text);
+  border-radius: 10px; 
+}
+
+button:hover {
+  color: var(--color-hover); 
+  transform: scale(1.1);
+}
+
+button:focus {
+  outline: none; 
+  box-shadow: 0 0 0 4px var(--color-sky); 
+}
+
+/* TIMER BOX (The Container) */
+.timer-wrapper {
+  margin: 20px auto;
+  background-color: var(--color-card); 
+  border: 5px solid var(--color-border); 
+  border-radius: 50px;
+  width: 280px; 
+  padding: 20px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+  transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+#timer-label {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text); 
+}
+
+#time-left {
+  font-size: 4.5rem;
+  font-weight: bold;
+  color: var(--color-text); 
+  text-shadow: var(--shadow-numbers);
+  transition: color var(--transition-speed);
+}
+
+/* ACTION BUTTONS (Start/Reset) */
+.timer-control button {
+  font-size: 1.5rem;
+  margin: 0 15px;
+  background-color: var(--color-card); 
+  color: var(--color-text);            
+  border: 2px solid var(--color-border); 
+  padding: 10px 25px;
+  border-radius: 50px; 
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.timer-control button:hover {
+  background-color: var(--color-hover); 
+  border-color: var(--color-hover);
+  color: white; 
+  /* Special case: In dark mode, gold hover needs dark text */
+  text-shadow: none;
+}
+
+/* Dark mode specific override for hover text contrast */
+[data-theme="dark"] .timer-control button:hover {
+  color: var(--color-bg); 
+}
+
+.timer-control button:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-sky);
+}
+
+.footer {
+  margin-top: 30px;
+  font-size: 0.8rem;
+  color: var(--color-border); 
+  opacity: 0.8;
+  transition: color var(--transition-speed);
+}
